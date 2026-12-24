@@ -1,0 +1,177 @@
+% ============================================================
+%  Identidade visual e formatação
+%  Não é necessário editar este arquivo para entregar o
+%  trabalho (a não ser que você queira personalizar o estilo).
+% ============================================================
+
+% --- Paleta institucional (extraída das marcas PUC-Rio e ICA) ---
+\definecolor{azulica}{HTML}{0084BC}
+\definecolor{tealica}{HTML}{01BBCA}
+\definecolor{azulprofundo}{HTML}{0150AD}
+\definecolor{amarelopuc}{HTML}{F1BA2D}
+\definecolor{cinzatexto}{HTML}{5A5F66}
+\definecolor{fundoCodigo}{HTML}{F5F7FA}
+\definecolor{bordaSuave}{HTML}{D5DDE5}
+
+% --- Texto: entrelinha 1,5, recuo de parágrafo e sem espaço extra ---
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+
+% --- Títulos de seção (ABNT NBR 6024) ----------------------
+% Seção primária: numerada, em negrito e caixa-alta
+\titleformat{\section}
+  {\normalfont\large\bfseries}
+  {\thesection}
+  {0.6em}
+  {\MakeTextUppercase}
+\titlespacing*{\section}{0pt}{1.5\baselineskip}{0.7\baselineskip}
+
+% Seção secundária: numerada e em negrito
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {\thesubsection}
+  {0.6em}
+  {}
+\titlespacing*{\subsection}{0pt}{1.3\baselineskip}{0.5\baselineskip}
+
+% Seção terciária: numerada, em negrito e itálico
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\itshape}
+  {\thesubsubsection}
+  {0.6em}
+  {}
+\titlespacing*{\subsubsection}{0pt}{1.1\baselineskip}{0.4\baselineskip}
+
+% --- Cabeçalho e numeração de páginas ----------------------
+% A numeração aparece no canto superior direito, a partir da
+% primeira página textual (a capa é contada, mas não numerada).
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape\color{cinzatexto}%
+  MBA em Inteligência Artificial Generativa e LLMs --- PUC-Rio/ICA}
+\fancyhead[R]{\footnotesize\color{cinzatexto}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{%
+  {\color{bordaSuave}\hrule width\headwidth height\headrulewidth\vskip-\headrulewidth}}
+
+% --- Legendas de figuras, tabelas e listagens --------------
+% ABNT: título acima do elemento, em fonte menor, com travessão.
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=endash,
+  justification=centering,
+  singlelinecheck=true,
+  skip=6pt
+}
+\captionsetup[figure]{position=top}
+\captionsetup[table]{position=top}
+
+% Indicação de fonte (obrigatória em figuras, tabelas e quadros)
+\newcommand{\fonte}[1]{%
+  \par\vspace{3pt}%
+  {\footnotesize #1\par}%
+}
+
+% --- Apêndices (opcional) ---------------------------------
+% No main.tex, use \apendices no lugar de \appendix e crie as seções
+% normalmente nos arquivos de apêndice: \section{Título do apêndice}.
+\newcommand{\apendices}{%
+  \appendix
+  \titleformat{\section}
+    {\normalfont\large\bfseries}
+    {APÊNDICE~\thesection~---}
+    {0.5em}
+    {\MakeTextUppercase}%
+}
+
+% --- Listas -----------------------------------------------
+\setlist[itemize]{leftmargin=1.25cm, itemsep=0pt, parsep=0pt, topsep=0.6\baselineskip}
+\setlist[enumerate]{leftmargin=1.25cm, itemsep=0pt, parsep=0pt, topsep=0.6\baselineskip}
+
+% --- Código-fonte -----------------------------------------
+\renewcommand{\lstlistingname}{Listagem}
+\lstdefinestyle{padrao}{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  showstringspaces=false,
+  numbers=left,
+  numberstyle=\tiny\color{cinzatexto},
+  numbersep=10pt,
+  keywordstyle=\color{azulprofundo}\bfseries,
+  commentstyle=\color{cinzatexto}\itshape,
+  stringstyle=\color{tealica!55!black},
+  frame=single,
+  rulecolor=\color{bordaSuave},
+  backgroundcolor=\color{fundoCodigo},
+  framesep=5pt,
+  framexleftmargin=1.5em,
+  xleftmargin=1.7em,
+  captionpos=t,
+  aboveskip=1em,
+  belowskip=1em,
+  extendedchars=true,
+  inputencoding=utf8,
+  literate={%
+    {á}{{\'a}}1 {à}{{\`a}}1 {â}{{\^a}}1 {ã}{{\~a}}1
+    {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1
+    {í}{{\'i}}1 {î}{{\^i}}1
+    {ó}{{\'o}}1 {ò}{{\`o}}1 {ô}{{\^o}}1 {õ}{{\~o}}1
+    {ú}{{\'u}}1 {ù}{{\`u}}1 {û}{{\^u}}1
+    {ç}{{\c{c}}}1
+    {Á}{{\'A}}1 {À}{{\`A}}1 {Â}{{\^A}}1 {Ã}{{\~A}}1
+    {É}{{\'E}}1 {Ê}{{\^E}}1
+    {Í}{{\'I}}1
+    {Ó}{{\'O}}1 {Ô}{{\^O}}1 {Õ}{{\~O}}1
+    {Ú}{{\'U}}1
+    {Ç}{{\c{C}}}1
+  }
+}
+\lstdefinestyle{python}{
+  style=padrao,
+  language=Python
+}
+
+% --- Links e metadados do PDF ------------------------------
+\hypersetup{
+  hidelinks,
+  pdftitle={\titulo},
+  pdfauthor={\autor},
+  pdfsubject={Trabalho da disciplina de \disciplina\ ---
+    MBA em Inteligência Artificial Generativa e LLMs (ICA/PUC-Rio)},
+  pdfkeywords={inteligência artificial generativa, LLMs, PUC-Rio, ICA}
+}
+\urlstyle{same}
+
+% --- Referências: espaço simples e separadas entre si (ABNT) ---
+% O espaço simples é aplicado no main.tex em torno de \bibliography;
+% aqui ajustamos o espaçamento entre as entradas.
+\AfterTheBibliography{%
+  \setlength{\itemsep}{0.5\baselineskip}%
+  \setlength{\parsep}{0pt}%
+}
+
+% --- Resumo (opcional) ------------------------------------
+% Texto em parágrafo único, com entrelinha simples. Para usar,
+% descomente o bloco correspondente em main.tex.
+\newenvironment{resumo}
+  {%
+    \par\begingroup
+    \setstretch{1.0}%
+    \setlength{\parindent}{0pt}%
+    \small
+    \begin{center}\textbf{RESUMO}\end{center}%
+    \noindent\ignorespaces
+  }
+  {%
+    \par\endgroup
+    \vspace{0.5\baselineskip}%
+  }
+\newcommand{\palavraschave}[1]{%
+  \par\vspace{0.5\baselineskip}%
+  \noindent\textbf{Palavras-chave:} #1.%
+}

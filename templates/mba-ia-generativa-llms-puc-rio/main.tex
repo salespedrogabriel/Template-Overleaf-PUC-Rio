@@ -1,0 +1,62 @@
+% ============================================================
+%  Template Overleaf — PUC-Rio / ICA
+%  MBA em Inteligência Artificial Generativa e LLMs
+%  Trabalhos das disciplinas da pós-graduação
+%
+%  Compilador no Overleaf: pdfLaTeX (Menu → Compiler)
+%  Documento principal: main.tex
+%
+%  Organização da pasta:
+%    config/pacotes.tex     — pacotes (não precisa editar)
+%    config/metadados.tex   — seus dados e da disciplina (EDITE)
+%    config/estilos.tex     — identidade visual e formatação
+%    config/capa.tex        — capa
+%    config/identificacao.tex — bloco de identificação do trabalho
+%    secoes/                — conteúdo do trabalho (EDITE)
+%    referencias.bib        — referências bibliográficas (EDITE)
+%    figuras/               — imagens usadas no trabalho
+% ============================================================
+\documentclass[12pt,a4paper,oneside]{article}
+
+\input{config/pacotes}
+\input{config/metadados}
+\input{config/estilos}
+
+\begin{document}
+
+% ---------- Elementos pré-textuais ----------
+\input{config/capa}
+
+% Resumo (opcional): descomente e preencha se a disciplina solicitar.
+% \begin{resumo}
+%   Escreva aqui o resumo do trabalho em um único parágrafo, com até
+%   250 palavras, apresentando tema, objetivo, método e principais
+%   resultados ou conclusões.
+%   \palavraschave{Inteligência artificial generativa; LLMs; ...}
+% \end{resumo}
+% \newpage
+
+% Sumário (opcional): descomente as duas linhas abaixo se desejar.
+% \tableofcontents
+% \newpage
+
+% ---------- Conteúdo do trabalho ----------
+\input{config/identificacao}
+
+\input{secoes/01-introducao}
+\input{secoes/02-desenvolvimento}
+\input{secoes/03-conclusao}
+
+% ---------- Elementos pós-textuais ----------
+% Apêndices (opcionais): descomente as linhas abaixo, crie o arquivo
+% secoes/99-apendice.tex e use \section{Título do apêndice} nele.
+% \apendices
+% \input{secoes/99-apendice}
+
+% Referências bibliográficas no padrão ABNT (estilo autor-data),
+% em espaço simples. As entradas ficam em referencias.bib.
+\begin{spacing}{1.0}
+  \bibliography{referencias}
+\end{spacing}
+
+\end{document}

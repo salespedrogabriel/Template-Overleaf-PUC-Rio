@@ -1,0 +1,70 @@
+% ============================================================
+%  Seção 2 — Desenvolvimento
+%  Substitua o texto de exemplo pelo conteúdo do seu trabalho.
+%  Os exemplos abaixo mostram como usar citações, equações,
+%  listagens de código, tabelas e figuras.
+% ============================================================
+
+\section{Desenvolvimento}
+
+Organize o corpo do trabalho em seções e subseções de acordo com a natureza da disciplina. Esta seção reúne exemplos dos principais elementos que podem ser utilizados no texto.
+
+\subsection{Revisão da literatura}
+
+A arquitetura Transformer, proposta por \citeonline{vaswani2017attention}, baseia-se em mecanismos de atenção e substituiu as redes recorrentes em grande parte das aplicações de processamento de linguagem natural. A partir dessa arquitetura, modelos de linguagem de grande escala (\textit{Large Language Models} --- LLMs) passaram a ser treinados com grandes volumes de texto e demonstraram capacidade de realizar novas tarefas a partir de poucos exemplos, como discutido por \citeonline{brown2020language}.
+
+Estratégias de geração aumentada por recuperação (\textit{Retrieval-Augmented Generation} --- RAG) combinam um modelo gerador com um mecanismo de busca em uma base de conhecimento, o que reduz alucinações e permite respostas fundamentadas em documentos externos \cite{lewis2020retrieval}. Os fundamentos de aprendizado profundo que sustentam essas técnicas são apresentados por \citeonline{goodfellow2016deep}, e \cite{lecun2015deep} discutem o impacto mais amplo do aprendizado profundo em diferentes áreas.
+
+\subsection{Métodos e recursos}
+
+O mecanismo de atenção escalonada, núcleo da arquitetura Transformer, é calculado conforme a Equação~\eqref{eq:atencao}:
+
+\begin{equation}
+  \operatorname{softmax}\!\left(\frac{QK^{\top}}{\sqrt{d_k}}\right)V
+  \label{eq:atencao}
+\end{equation}
+
+\noindent em que $Q$, $K$ e $V$ representam, respectivamente, as matrizes de consulta (\textit{query}), chave (\textit{key}) e valor (\textit{value}), e $d_k$ é a dimensão das chaves.
+
+A Listagem~\ref{lst:prompt} apresenta um exemplo de função em Python. Para inserir código, use o ambiente \texttt{lstlisting} com o estilo \texttt{python} (ou \texttt{padrao}, para outras linguagens).
+
+\begin{lstlisting}[style=python, caption={Exemplo de função que monta um prompt}, label={lst:prompt}]
+def montar_prompt(contexto: str, pergunta: str) -> str:
+    """Combina o contexto e a pergunta em um único prompt."""
+    return (
+        "Contexto:\n" + contexto +
+        "\n\nPergunta: " + pergunta +
+        "\nResposta:"
+    )
+\end{lstlisting}
+
+\subsection{Resultados}
+
+A Tabela~\ref{tab:exemplo} apresenta um exemplo de tabela. Os dados são fictícios e servem apenas para ilustrar a formatação: substitua-os pelos resultados do seu trabalho.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Exemplo de tabela com dados fictícios}
+  \label{tab:exemplo}
+  \begin{tabular}{lcc}
+    \toprule
+    Modelo & Precisão (\%) & Latência (ms) \\
+    \midrule
+    Modelo A & 91{,}2 & 120 \\
+    Modelo B & 93{,}8 & 180 \\
+    \bottomrule
+  \end{tabular}
+  \fonte{Fonte: Elaborada pelo autor (2026).}
+\end{table}
+
+A Figura~\ref{fig:exemplo} ilustra como inserir uma imagem armazenada na pasta \texttt{figuras/}. Substitua a imagem e a legenda pelo conteúdo do seu trabalho.
+
+\begin{figure}[htbp]
+  \centering
+  \caption{Exemplo de figura}
+  \label{fig:exemplo}
+  \includegraphics[width=0.22\linewidth]{figuras/logo-ica.jpg}
+  \fonte{Fonte: ICA/PUC-Rio (2026).}
+\end{figure}
+
+Ao discutir os resultados, relacione-os aos objetivos apresentados na introdução e às referências consultadas. Se necessário, utilize seções terciárias (\verb|\subsubsection|) para organizar tópicos mais específicos.

@@ -1,0 +1,57 @@
+% ============================================================
+%  Pacotes utilizados pelo template
+%  Todos estão disponíveis no Overleaf (TeX Live) — não é
+%  necessário instalar nada.
+% ============================================================
+
+% --- Codificação e idioma -----------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+
+% --- Fontes ------------------------------------------------
+\usepackage{mathptmx}            % Times (texto e matemática)
+\usepackage[scaled=0.9]{helvet}  % Helvetica (capa e títulos)
+\usepackage[scaled=0.95]{inconsolata} % Fonte monoespaçada para código
+\usepackage{textcase}            % Maiúsculas com acentos
+
+% --- Layout da página (margens ABNT) -----------------------
+\usepackage[
+  a4paper,
+  left=3cm,
+  right=2cm,
+  top=3cm,
+  bottom=2cm,
+  headheight=15pt,
+  headsep=0.8cm
+]{geometry}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{indentfirst}
+\usepackage{etoolbox}
+
+% --- Figuras, tabelas, listas e código ---------------------
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{listings}
+
+% --- Matemática --------------------------------------------
+\usepackage{amsmath,amssymb}
+
+% --- Cabeçalho e títulos -----------------------------------
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% --- Links ------------------------------------------------
+\usepackage[hidelinks]{hyperref}
+
+% --- Citações e referências no padrão ABNT -----------------
+% Sistema autor-data (NBR 10520). Compilado com BibTeX.
+% \cite{chave}      -> (SOBRENOME, ano)
+% \citeonline{chave} -> Sobrenome (ano)
+\usepackage[alf]{abntex2cite}

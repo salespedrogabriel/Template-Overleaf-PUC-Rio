@@ -1,0 +1,21 @@
+# Artefatos de compilação LaTeX
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.xdv
+__latexindent_temp.tex
+.texpadtmp/
+build/
+
+# PDF compilado a partir dos templates
+main.pdf
